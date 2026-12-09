@@ -33,7 +33,7 @@ async function installCustomer(){
   const hero=win.querySelector('.hero'); hero?.insertAdjacentElement('afterend',host);
   async function render(){
     try{
-      const balance=Number(await rpc('wenik_customer_points_balance')||0);
+      const balance=Number(await rpc('wenik_customer_points_balance_exact')||0);
       const my=await rpc('customer_my_points_redemptions');
       host.innerHTML=`<div class="wenikPointsHero"><div class="eyebrow">WENIK POINTS</div><div class="wenikPointsBalance">${balance.toLocaleString()} PTS</div><div class="wenikPointsRule">$5 = 10 Points</div><div class="muted">Tap any gift below to reserve it with your Points.</div></div><div class="sectionTitle"><h3>MY POINTS REQUESTS</h3></div><div id="wenikMyRedemptions"></div>`;
       const box=$('wenikMyRedemptions');box.innerHTML='';
